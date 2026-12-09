@@ -1,0 +1,40 @@
+{
+  "name": "@outermachines/terminals",
+  "version": "0.1.1",
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Real terminals for coding agents: open, read, type into and wait on them, and attach from your own terminal app.",
+  "bin": {
+    "terminals": "./src/cli.ts"
+  },
+  "imports": {
+    "#terminals/*": "./src/*.ts",
+    "#terminals-manifest": "./package.json",
+    "#terminals-scenarios/*": "./scenarios/*.ts"
+  },
+  "exports": {
+    "./*": {
+      "types": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": "./src/*.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit",
+    "test": "bun x --bun vitest run --config vitest.config.ts",
+    "compile": "bun build --compile --no-compile-autoload-dotenv --no-compile-autoload-bunfig --no-compile-autoload-tsconfig --no-compile-autoload-package-json src/cli.ts --outfile dist/terminals"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.1.3",
+    "effect": "4.1.3",
+    "ghostty-web": "0.4.0"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.73.2",
+    "@effect/vitest": "4.1.3",
+    "@types/bun": "1.4.5",
+    "vitest": "5.1.1"
+  },
+  "packageManager": "bun@1.4.5"
+}
